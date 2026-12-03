@@ -1,0 +1,6 @@
+{
+  "plugins": [
+    "transform-destructuring",
+    ["transform-block-scoping", { "tdz": true }]
+  ]
+}

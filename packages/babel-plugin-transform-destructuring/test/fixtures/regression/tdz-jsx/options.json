@@ -1,0 +1,8 @@
+{
+  "plugins": [
+    "syntax-jsx",
+    ["transform-react-jsx", { "runtime": "classic" }],
+    "transform-destructuring",
+    ["transform-block-scoping", { "tdz": true }]
+  ]
+}

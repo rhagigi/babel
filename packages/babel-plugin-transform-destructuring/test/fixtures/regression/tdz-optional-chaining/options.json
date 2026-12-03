@@ -1,0 +1,7 @@
+{
+  "plugins": [
+    "transform-optional-chaining",
+    "transform-destructuring",
+    ["transform-block-scoping", { "tdz": true }]
+  ]
+}

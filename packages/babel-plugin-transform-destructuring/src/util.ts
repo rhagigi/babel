@@ -1,5 +1,6 @@
 import { types as t, template } from "@babel/core";
 import type { File, Scope, NodePath } from "@babel/core";
+import { prepareScopeUpdate } from "./scope-update.ts";
 
 function isPureVoid(node: t.Node) {
   return (
@@ -643,6 +644,7 @@ export function convertVariableDeclaration(
   useBuiltIns: boolean,
 ) {
   const { node, scope } = path;
+  const updateScope = prepareScopeUpdate(path);
 
   const nodeKind = node.kind;
   const nodeLoc = node.loc;
@@ -749,7 +751,7 @@ export function convertVariableDeclaration(
   } else {
     path.replaceWithMultiple(nodesOut);
   }
-  scope.crawl();
+  updateScope();
 }
 
 export function convertAssignmentExpression(
