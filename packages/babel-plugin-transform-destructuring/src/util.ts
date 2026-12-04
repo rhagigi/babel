@@ -1,6 +1,6 @@
 import { types as t, template } from "@babel/core";
 import type { File, Scope, NodePath } from "@babel/core";
-import { prepareScopeUpdate } from "./scope-update.ts";
+import { crawl, prepareScopeUpdate } from "./scope-update.ts";
 
 function isPureVoid(node: t.Node) {
   return (
@@ -806,5 +806,5 @@ export function convertAssignmentExpression(
   }
 
   path.replaceWithMultiple(nodes);
-  scope.crawl();
+  crawl(scope, node);
 }

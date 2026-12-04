@@ -1,0 +1,4 @@
+{
+  "plugins": ["proposal-import-defer"],
+  "presets": [["env", { "targets": "ie 11", "modules": "commonjs" }]]
+}

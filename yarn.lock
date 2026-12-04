@@ -2404,6 +2404,13 @@ __metadata:
     "@babel/core": "workspace:^"
     "@babel/helper-plugin-test-runner": "workspace:^"
     "@babel/helper-plugin-utils": "workspace:^"
+    "@babel/plugin-transform-arrow-functions": "workspace:^"
+    "@babel/plugin-transform-block-scoping": "workspace:^"
+    "@babel/plugin-transform-classes": "workspace:^"
+    "@babel/plugin-transform-function-name": "workspace:^"
+    "@babel/plugin-transform-logical-assignment-operators": "workspace:^"
+    "@babel/plugin-transform-optional-chaining": "workspace:^"
+    "@babel/plugin-transform-parameters": "workspace:^"
   peerDependencies:
     "@babel/core": ^8.0.0
   languageName: unknown

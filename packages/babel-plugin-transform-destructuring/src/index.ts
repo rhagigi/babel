@@ -8,6 +8,7 @@ import {
   type DestructuringTransformerNode,
   type VariableDeclarationKindAllowsPattern,
 } from "./util.ts";
+import { crawl } from "./scope-update.ts";
 export { buildObjectExcludingKeys, unshiftForXStatementBody } from "./util.ts";
 
 /**
@@ -98,7 +99,7 @@ export default declare((api, options: Options) => {
           );
 
           unshiftForXStatementBody(path, nodes);
-          scope.crawl();
+          crawl(scope, left);
           return;
         }
 
@@ -128,7 +129,7 @@ export default declare((api, options: Options) => {
         destructuring.init(pattern, key);
 
         unshiftForXStatementBody(path, nodes);
-        scope.crawl();
+        crawl(scope, pattern);
       },
 
       CatchClause({ node, scope }) {
@@ -153,7 +154,7 @@ export default declare((api, options: Options) => {
         destructuring.init(pattern, ref);
 
         node.body.body = [...nodes, ...node.body.body];
-        scope.crawl();
+        crawl(scope, pattern);
       },
 
       AssignmentExpression(path, state) {

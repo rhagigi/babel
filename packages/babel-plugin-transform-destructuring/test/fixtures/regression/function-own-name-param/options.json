@@ -1,0 +1,9 @@
+{
+  "plugins": [
+    "transform-arrow-functions",
+    "transform-optional-chaining",
+    "transform-destructuring",
+    "transform-block-scoping",
+    "transform-function-name"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "plugins": [
+    "transform-destructuring",
+    "transform-react-constant-elements",
+    "transform-block-scoping",
+    "transform-parameters"
+  ],
+  "presets": [["react", { "runtime": "classic" }]]
+}
